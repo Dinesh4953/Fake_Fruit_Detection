@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriGaze – How AI is Revolutionizing Fruit Freshness Detection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root { --red:#e63946; --dark:#111; --white:#fff; --gray:#f5f5f5; --text:#333; --muted:#666; }
+    body { font-family:'Open Sans',sans-serif; color:var(--text); background:var(--white); }
+
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:999;
+      height:64px; display:flex; align-items:center;
+      justify-content:space-between; padding:0 48px; background:var(--dark);
+    }
+    .logo { font-family:'Montserrat',sans-serif; font-weight:900; font-size:20px;
+      letter-spacing:2px; color:var(--white); text-decoration:none; }
+    .nav-links { list-style:none; display:flex; gap:36px; }
+    .nav-links a {
+      color:var(--white); text-decoration:none; font-size:14px; font-weight:500;
+      padding-bottom:4px; border-bottom:2px solid transparent; transition:border-color .2s;
+    }
+    .nav-links a:hover { border-bottom-color:var(--red); }
+
+    /* HERO */
+    .post-hero {
+      background:var(--dark); padding:120px 48px 60px; text-align:center;
+    }
+    .post-meta { display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:20px; }
+    .post-tag {
+      display:inline-block; background:var(--red); color:var(--white);
+      font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+      padding:5px 14px; border-radius:20px;
+    }
+    .post-date { color:rgba(255,255,255,.6); font-size:13px; }
+    .post-hero h1 {
+      font-family:'Montserrat',sans-serif; font-size:clamp(24px,4vw,44px);
+      font-weight:900; color:var(--white); line-height:1.2; max-width:760px; margin:0 auto 20px;
+    }
+    .post-hero .excerpt { color:rgba(255,255,255,.75); font-size:16px; max-width:600px; margin:0 auto; line-height:1.7; }
+
+    /* ARTICLE */
+    .article-wrap { max-width:760px; margin:0 auto; padding:64px 24px 80px; }
+
+    .article-thumb {
+      width:100%; height:340px; background:#fff0f0;
+      display:flex; align-items:center; justify-content:center;
+      font-size:80px; border-radius:14px; margin-bottom:48px;
+    }
+
+    .article-body h2 {
+      font-family:'Montserrat',sans-serif; font-size:22px; font-weight:700;
+      color:var(--dark); margin:36px 0 14px;
+    }
+    .article-body p {
+      font-family:'Lora',serif; font-size:16px; line-height:1.9;
+      color:#444; margin-bottom:20px;
+    }
+    .article-body blockquote {
+      border-left:4px solid var(--red); padding:16px 24px;
+      background:var(--gray); border-radius:0 8px 8px 0; margin:32px 0;
+    }
+    .article-body blockquote p {
+      font-style:italic; color:var(--text); margin:0;
+    }
+    .article-body ul {
+      padding-left:24px; margin-bottom:20px;
+    }
+    .article-body ul li {
+      font-family:'Lora',serif; font-size:16px; line-height:1.9; color:#444; margin-bottom:8px;
+    }
+
+    /* BACK BUTTON */
+    .back-link {
+      display:inline-flex; align-items:center; gap:8px;
+      color:var(--red); font-size:14px; font-weight:700;
+      text-decoration:none; margin-bottom:40px; letter-spacing:.5px;
+    }
+    .back-link:hover { text-decoration:underline; }
+
+    /* RELATED */
+    .related { background:var(--gray); padding:64px 48px; text-align:center; }
+    .related h2 {
+      font-family:'Montserrat',sans-serif; font-size:24px; font-weight:700;
+      color:var(--dark); margin-bottom:32px;
+    }
+    .related h2 span { color:var(--red); }
+    .related-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:1000px; margin:0 auto; }
+    .related-card {
+      background:var(--white); border-radius:12px; overflow:hidden;
+      box-shadow:0 2px 16px rgba(0,0,0,.07); transition:transform .25s;
+    }
+    .related-card:hover { transform:translateY(-4px); }
+    .related-thumb { height:140px; display:flex; align-items:center; justify-content:center; font-size:44px; }
+    .r1 { background:#f0fff4; }
+    .r2 { background:#fffbf0; }
+    .r3 { background:#f0f4ff; }
+    .related-card div { padding:16px 18px; text-align:left; }
+    .related-card h4 { font-family:'Montserrat',sans-serif; font-size:14px; font-weight:700; color:var(--dark); margin-bottom:8px; line-height:1.4; }
+    .related-card a { font-size:12px; font-weight:700; color:var(--red); text-decoration:none; }
+    .related-card a:hover { text-decoration:underline; }
+
+    footer {
+      background:var(--dark); color:rgba(255,255,255,.55);
+      text-align:center; padding:26px 40px; font-size:13px;
+    }
+    footer span { color:var(--red); }
+
+    @media(max-width:700px) {
+      nav { padding:0 20px; }
+      .nav-links { gap:18px; }
+      .post-hero { padding:100px 24px 48px; }
+      .related-grid { grid-template-columns:1fr; }
+      .related { padding:48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">NUTRIGAZE</a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/predict-page">Predict</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="post-hero">
+  <div class="post-meta">
+    <span class="post-tag">Freshness</span>
+    <span class="post-date">June 10, 2024</span>
+  </div>
+  <h1>How AI is Revolutionizing Fruit Freshness Detection</h1>
+  <p class="excerpt">Deep learning models can now detect spoilage before the human eye can — saving tonnes of food every year worldwide.</p>
+</div>
+
+<div class="article-wrap">
+  <a class="back-link" href="/blog">← Back to Blog</a>
+
+  <div class="article-thumb">🍓</div>
+
+  <div class="article-body">
+    <p>Every year, approximately one-third of all food produced globally is lost or wasted — amounting to around 1.3 billion tonnes. A significant portion of this waste occurs because we lack reliable, accessible tools to assess freshness at scale. That is where artificial intelligence is beginning to make a dramatic difference.</p>
+
+    <h2>The Problem with Traditional Methods</h2>
+    <p>For decades, the primary means of determining whether a fruit or vegetable was fresh relied entirely on human sensory evaluation — sight, smell, and touch. While experienced inspectors can be remarkably accurate, this approach is slow, subjective, expensive, and entirely unscalable for the demands of modern supply chains.</p>
+
+    <blockquote>
+      <p>"Manual inspection can only catch visible spoilage. AI can detect biochemical changes that occur long before any visual sign appears."</p>
+    </blockquote>
+
+    <h2>How Deep Learning Changes the Game</h2>
+    <p>Convolutional Neural Networks (CNNs) have proven remarkably effective at image classification tasks, and fruit freshness detection is no exception. By training on thousands of labelled images of fresh and rotten produce, these models learn to identify subtle visual cues — discoloration patterns, surface texture irregularities, changes in sheen — that human inspectors might miss.</p>
+
+    <p>Modern architectures like VGG16, ResNet50, and MobileNetV2 have all shown strong performance on freshness classification benchmarks. Transfer learning — where a model pre-trained on millions of images from ImageNet is fine-tuned on a smaller, domain-specific dataset — allows impressive accuracy even with limited training data.</p>
+
+    <h2>Key Applications</h2>
+    <ul>
+      <li>Retail quality control — automated inspection on conveyor belts at packing facilities</li>
+      <li>Cold-chain monitoring — real-time freshness scoring as produce moves through logistics</li>
+      <li>Consumer apps — scan your produce at home to check if it's still safe to eat</li>
+      <li>Smart fridges — automatic inventory management based on freshness state</li>
+    </ul>
+
+    <h2>NutriGaze's Approach</h2>
+    <p>At NutriGaze, we developed a fine-tuned VGG16 model trained on a curated dataset of fresh and rotten apples, bananas, and strawberries. After an initial feature-extraction phase with the convolutional base frozen, we performed fine-tuning on the top layers to adapt the model to our specific classification task.</p>
+    <p>The result is a model that achieves over 90% validation accuracy — accessible to anyone through our simple web interface. Upload a photo of your fruit and receive an instant freshness verdict, no specialist knowledge required.</p>
+
+    <h2>What's Next?</h2>
+    <p>The future of food freshness AI is multimodal. Combining visual inspection with gas-sensor data, hyperspectral imaging, and IoT telemetry from storage environments will enable far more accurate and early detection of spoilage. We are excited to be building at this frontier.</p>
+  </div>
+</div>
+
+<!-- RELATED -->
+<div class="related">
+  <h2>Related <span>Articles</span></h2>
+  <div class="related-grid">
+    <div class="related-card">
+      <div class="related-thumb r1">🥦</div>
+      <div>
+        <h4>The Science Behind Nutritional Degradation in Vegetables</h4>
+        <a href="/blog-single">Read More →</a>
+      </div>
+    </div>
+    <div class="related-card">
+      <div class="related-thumb r2">🍌</div>
+      <div>
+        <h4>Transfer Learning for Small Datasets: A Practical Guide</h4>
+        <a href="/blog-single">Read More →</a>
+      </div>
+    </div>
+    <div class="related-card">
+      <div class="related-thumb r3">🌿</div>
+      <div>
+        <h4>Reducing Food Waste with Computer Vision: A 2024 Overview</h4>
+        <a href="/blog-single">Read More →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 <span>NutriGaze</span>. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

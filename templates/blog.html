@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriGaze – Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root { --red:#e63946; --dark:#111; --white:#fff; --gray:#f5f5f5; --text:#333; --muted:#666; }
+    body { font-family:'Open Sans',sans-serif; color:var(--text); background:var(--white); }
+
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:999;
+      height:64px; display:flex; align-items:center;
+      justify-content:space-between; padding:0 48px;
+      background:var(--dark);
+    }
+    .logo { font-family:'Montserrat',sans-serif; font-weight:900; font-size:20px;
+      letter-spacing:2px; color:var(--white); text-decoration:none; }
+    .nav-links { list-style:none; display:flex; gap:36px; }
+    .nav-links a {
+      color:var(--white); text-decoration:none; font-size:14px; font-weight:500;
+      padding-bottom:4px; border-bottom:2px solid transparent; transition:border-color .2s;
+    }
+    .nav-links a.active, .nav-links a:hover { border-bottom-color:var(--red); }
+
+    /* PAGE HEADER */
+    .page-header {
+      background:var(--dark); padding:120px 48px 60px; text-align:center;
+    }
+    .page-header .tag {
+      display:inline-block; border:1px solid var(--red); color:var(--red);
+      font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+      padding:5px 16px; border-radius:20px; margin-bottom:16px;
+    }
+    .page-header h1 {
+      font-family:'Montserrat',sans-serif; font-size:clamp(28px,5vw,52px);
+      font-weight:900; color:var(--white); letter-spacing:1px;
+    }
+    .page-header h1 span { color:var(--red); }
+    .page-header p { color:rgba(255,255,255,.7); margin-top:14px; font-size:15px; }
+
+    /* BLOG GRID */
+    .blog-section { padding:80px 48px; max-width:1100px; margin:0 auto; }
+    .blog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+
+    .blog-card {
+      border-radius:14px; overflow:hidden;
+      box-shadow:0 2px 24px rgba(0,0,0,.08);
+      transition:transform .25s, box-shadow .25s;
+      background:var(--white);
+    }
+    .blog-card:hover { transform:translateY(-6px); box-shadow:0 8px 36px rgba(0,0,0,.13); }
+
+    .blog-thumb {
+      width:100%; height:200px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:56px;
+    }
+    .thumb-1 { background:#fff0f0; }
+    .thumb-2 { background:#f0fff4; }
+    .thumb-3 { background:#fffbf0; }
+    .thumb-4 { background:#f0f4ff; }
+    .thumb-5 { background:#fff0fa; }
+    .thumb-6 { background:#f5fff0; }
+
+    .blog-body { padding:24px 22px; }
+    .blog-meta { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+    .blog-tag {
+      font-size:11px; font-weight:700; color:var(--red);
+      letter-spacing:1.5px; text-transform:uppercase;
+    }
+    .blog-date { font-size:12px; color:var(--muted); }
+    .blog-body h3 {
+      font-family:'Montserrat',sans-serif; font-size:16px; font-weight:700;
+      color:var(--dark); margin-bottom:12px; line-height:1.45;
+    }
+    .blog-body p { font-size:13.5px; line-height:1.75; color:var(--muted); margin-bottom:18px; }
+    .read-more {
+      font-size:13px; font-weight:700; color:var(--red);
+      text-decoration:none; letter-spacing:.5px;
+      display:inline-flex; align-items:center; gap:6px;
+    }
+    .read-more:hover { text-decoration:underline; }
+
+    footer {
+      background:var(--dark); color:rgba(255,255,255,.55);
+      text-align:center; padding:26px 40px; font-size:13px;
+    }
+    footer span { color:var(--red); }
+
+    @media(max-width:900px) {
+      .blog-grid { grid-template-columns:1fr 1fr; }
+      .blog-section { padding:60px 24px; }
+      nav { padding:0 20px; }
+    }
+    @media(max-width:600px) {
+      .blog-grid { grid-template-columns:1fr; }
+      .nav-links { gap:18px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">NUTRIGAZE</a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/predict-page">Predict</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="tag">Blog</div>
+  <h1>Our Latest <span>Articles</span></h1>
+  <p>Research, tips, and insights on fruit freshness, nutrition, and food AI technology.</p>
+</div>
+
+<div class="blog-section">
+  <div class="blog-grid">
+
+    <div class="blog-card">
+      <div class="blog-thumb thumb-1">🍓</div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-tag">Freshness</span>
+          <span class="blog-date">June 10, 2024</span>
+        </div>
+        <h3>How AI is Revolutionizing Fruit Freshness Detection</h3>
+        <p>Deep learning models can now detect spoilage before the human eye can — saving tonnes of food every year worldwide.</p>
+        <a class="read-more" href="/blog-single">Read More →</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-thumb thumb-2">🥦</div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-tag">Nutrition</span>
+          <span class="blog-date">May 28, 2024</span>
+        </div>
+        <h3>The Science Behind Nutritional Degradation in Vegetables</h3>
+        <p>Understanding how vitamins and minerals break down after harvest can help you eat smarter every day.</p>
+        <a class="read-more" href="/blog-single">Read More →</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-thumb thumb-3">🍌</div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-tag">Technology</span>
+          <span class="blog-date">May 15, 2024</span>
+        </div>
+        <h3>Transfer Learning for Small Datasets: A Practical Guide</h3>
+        <p>How we built a high-accuracy fruit classifier using VGG16 and fewer than 600 training images.</p>
+        <a class="read-more" href="/blog-single">Read More →</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-thumb thumb-4">🍎</div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-tag">Food Safety</span>
+          <span class="blog-date">April 30, 2024</span>
+        </div>
+        <h3>From Farm to Table: Ensuring Produce Quality at Every Step</h3>
+        <p>A look at the supply chain challenges that compromise freshness and how technology can help solve them.</p>
+        <a class="read-more" href="/blog-single">Read More →</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-thumb thumb-5">🍇</div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-tag">Research</span>
+          <span class="blog-date">April 12, 2024</span>
+        </div>
+        <h3>VGG16 vs. MobileNet: Which is Better for Fruit Classification?</h3>
+        <p>We benchmark two popular CNN architectures on our fruit dataset and share the surprising results.</p>
+        <a class="read-more" href="/blog-single">Read More →</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-thumb thumb-6">🌿</div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-tag">Sustainability</span>
+          <span class="blog-date">March 25, 2024</span>
+        </div>
+        <h3>Reducing Food Waste with Computer Vision: A 2024 Overview</h3>
+        <p>One third of all food produced globally is wasted. Here's how machine learning is starting to change that.</p>
+        <a class="read-more" href="/blog-single">Read More →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 <span>NutriGaze</span>. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+.navbar {
+    background: black;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.navbar a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+                url('../uploads/bg.jpg');
+    background-size: cover;
+    height: 90vh;
+    color: white;
+    text-align: center;
+    padding-top: 200px;
+}
+
+.btn {
+    background: green;
+    padding: 10px 25px;
+    border-radius: 25px;
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    text-align: center;
+    padding: 50px;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    margin: auto;
+    width: 50%;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}

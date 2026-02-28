@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriGaze – Predict</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --red:#e63946; --dark:#111; --white:#fff;
+      --gray:#f5f5f5; --text:#333; --muted:#666;
+      --green:#2d6a4f;
+    }
+    body { font-family:'Open Sans',sans-serif; background:var(--gray); color:var(--text); }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:999;
+      height:64px; display:flex; align-items:center;
+      justify-content:space-between; padding:0 48px;
+      background:var(--dark);
+    }
+    .logo { font-family:'Montserrat',sans-serif; font-weight:900;
+      font-size:20px; letter-spacing:2px; color:var(--white); text-decoration:none; }
+    .nav-links { list-style:none; display:flex; gap:36px; }
+    .nav-links a {
+      color:var(--white); text-decoration:none; font-size:14px; font-weight:500;
+      padding-bottom:4px; border-bottom:2px solid transparent; transition:border-color .2s;
+    }
+    .nav-links a.active, .nav-links a:hover { border-bottom-color:var(--red); }
+
+    /* PAGE */
+    .page {
+      min-height:100vh; padding:96px 20px 60px;
+      display:flex; flex-direction:column; align-items:center; gap:32px;
+    }
+
+    /* UPLOAD CARD */
+    .upload-card {
+      background:var(--white); border-radius:16px;
+      box-shadow:0 4px 32px rgba(0,0,0,.08);
+      padding:48px 40px; width:100%; max-width:580px; text-align:center;
+    }
+    .upload-card h1 {
+      font-family:'Montserrat',sans-serif; font-size:26px; font-weight:700;
+      color:var(--dark); margin-bottom:32px;
+    }
+
+    /* FILE ROW */
+    .file-row {
+      display:flex; align-items:center; border:1px solid #ddd;
+      border-radius:8px; overflow:hidden; margin-bottom:28px;
+    }
+    .file-btn {
+      padding:10px 18px; background:#f0f0f0; border:none; border-right:1px solid #ddd;
+      font-family:'Open Sans',sans-serif; font-size:14px; cursor:pointer;
+      white-space:nowrap; color:var(--text); transition:background .2s;
+    }
+    .file-btn:hover { background:#e0e0e0; }
+    .file-name-display {
+      flex:1; padding:10px 16px; font-size:14px; color:var(--muted);
+      overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    }
+    #fileInput { display:none; }
+
+    /* PREVIEW */
+    #previewWrap { display:none; margin-bottom:24px; }
+    #previewImg {
+      max-width:100%; max-height:260px; border-radius:10px;
+      object-fit:contain; box-shadow:0 2px 12px rgba(0,0,0,.1);
+    }
+
+    /* PREDICT BTN */
+    .btn-predict {
+      width:100%; padding:16px; background:#28a745; color:var(--white); border:none;
+      border-radius:8px; cursor:pointer; font-family:'Montserrat',sans-serif;
+      font-weight:700; font-size:15px; letter-spacing:1px; text-transform:lowercase;
+      transition:background .25s, transform .2s;
+    }
+    .btn-predict:hover:not(:disabled) { background:#218838; transform:translateY(-1px); }
+    .btn-predict:disabled { background:#aaa; cursor:not-allowed; }
+
+    /* LOADING */
+    .loading { display:none; text-align:center; padding:16px 0; }
+    .spinner {
+      width:38px; height:38px; border:4px solid #eee;
+      border-top-color:var(--red); border-radius:50%;
+      animation:spin .8s linear infinite; margin:0 auto 10px;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .loading p { font-size:13px; color:var(--muted); }
+
+    /* RESULT CARD */
+    .result-card {
+      display:none; width:100%; max-width:580px;
+      background:var(--white); border-radius:16px;
+      box-shadow:0 4px 32px rgba(0,0,0,.08); overflow:hidden;
+    }
+    .result-header {
+      background:var(--dark); padding:20px 28px; text-align:center;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .result-header h2 {
+      font-family:'Montserrat',sans-serif; font-size:18px;
+      font-weight:700; color:var(--white); letter-spacing:1px; flex:1; text-align:center;
+    }
+    .result-body { padding:32px 28px; text-align:center; }
+    .result-img-frame {
+      border:1px solid #eee; border-radius:10px; padding:10px;
+      display:inline-block; margin-bottom:20px;
+    }
+    #resultImg {
+      max-width:100%; max-height:260px; border-radius:8px;
+      object-fit:contain; display:block;
+    }
+    .result-sub { font-size:13px; font-weight:700; color:var(--muted);
+      text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; }
+    .result-label {
+      font-family:'Montserrat',sans-serif; font-size:24px; font-weight:700;
+      margin-bottom:24px;
+    }
+    .result-label.fresh  { color:var(--green); }
+    .result-label.rotten { color:var(--red); }
+    .btn-again {
+      display:inline-block; padding:11px 30px;
+      border:2px solid var(--red); color:var(--red); background:transparent;
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:13px; letter-spacing:1px; text-transform:uppercase;
+      border-radius:30px; cursor:pointer; transition:background .25s, color .25s;
+    }
+    .btn-again:hover { background:var(--red); color:var(--white); }
+
+    @media(max-width:600px) {
+      nav { padding:0 16px; }
+      .nav-links { gap:16px; }
+      .upload-card { padding:32px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">NUTRIGAZE</a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/predict-page" class="active">Predict</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- UPLOAD CARD -->
+  <div class="upload-card">
+    <h1>Image Classfication</h1>
+
+    <div class="file-row">
+      <button class="file-btn" onclick="document.getElementById('fileInput').click()">Choose File</button>
+      <input type="file" id="fileInput" accept="image/*"/>
+      <div class="file-name-display" id="fileNameDisplay">No file chosen</div>
+    </div>
+
+    <div id="previewWrap">
+      <img id="previewImg" src="" alt="Preview"/>
+    </div>
+
+    <button class="btn-predict" id="predictBtn" disabled>predict</button>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Analysing your image…</p>
+    </div>
+  </div>
+
+  <!-- RESULT CARD -->
+  <div class="result-card" id="resultCard">
+    <div class="result-header">
+      <h2>FreshEye Detection</h2>
+    </div>
+    <div class="result-body">
+      <div class="result-img-frame">
+        <img id="resultImg" src="" alt="Result"/>
+      </div>
+      <div class="result-sub">Result of fruits and vegetables</div>
+      <div class="result-label" id="resultLabel">—</div>
+      <button class="btn-again" id="tryAgainBtn">Try Another Image</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const fileInput    = document.getElementById('fileInput');
+  const fileNameDisp = document.getElementById('fileNameDisplay');
+  const previewWrap  = document.getElementById('previewWrap');
+  const previewImg   = document.getElementById('previewImg');
+  const predictBtn   = document.getElementById('predictBtn');
+  const loading      = document.getElementById('loading');
+  const resultCard   = document.getElementById('resultCard');
+  const resultLabel  = document.getElementById('resultLabel');
+  const resultImg    = document.getElementById('resultImg');
+  const tryAgainBtn  = document.getElementById('tryAgainBtn');
+  let selectedFile   = null;
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    selectedFile = file;
+    fileNameDisp.textContent = file.name;
+    const reader = new FileReader();
+    reader.onload = e => {
+      previewImg.src = e.target.result;
+      previewWrap.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+    predictBtn.disabled = false;
+    resultCard.style.display = 'none';
+  });
+
+  predictBtn.addEventListener('click', async () => {
+    if (!selectedFile) return;
+    predictBtn.disabled = true;
+    loading.style.display = 'block';
+    resultCard.style.display = 'none';
+
+    const form = new FormData();
+    form.append('image', selectedFile);
+
+    try {
+      const res  = await fetch('/predict', { method:'POST', body:form });
+      const data = await res.json();
+      loading.style.display = 'none';
+
+      if (data.error) { alert('Error: ' + data.error); predictBtn.disabled = false; return; }
+
+      resultImg.src     = data.image;
+      resultLabel.textContent = data.result;
+      resultLabel.className = 'result-label';
+      const lower = data.result.toLowerCase();
+      if      (lower.includes('fresh'))  resultLabel.classList.add('fresh');
+      else if (lower.includes('rotten')) resultLabel.classList.add('rotten');
+
+      resultCard.style.display = 'block';
+      resultCard.scrollIntoView({ behavior:'smooth', block:'start' });
+
+    } catch(err) {
+      loading.style.display = 'none';
+      alert('Could not connect to server. Is Flask running?');
+      predictBtn.disabled = false;
+    }
+  });
+
+  tryAgainBtn.addEventListener('click', () => {
+    resultCard.style.display = 'none';
+    previewWrap.style.display = 'none';
+    fileInput.value = '';
+    fileNameDisp.textContent = 'No file chosen';
+    selectedFile = null;
+    predictBtn.disabled = true;
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+</script>
+</body>
+</html>
