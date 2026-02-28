@@ -26,6 +26,18 @@ SmartNutrition/
 ├── fruit_freshness_vgg16_model.h5  ← Trained Keras model
 └── readme.txt               ← This file
 
+
+MODEL DOWNLOAD
+--------------
+The .h5 model file is too large for GitHub (100MB+ limit).
+Download it from Google Drive:
+👉 https://drive.google.com/file/d/19rlEeYarwXynWXXC9YWezNq6NDFyoM4i/view?usp=drive_link
+
+After downloading, place it in the SmartNutrition/ root folder
+alongside app.py before running the app.
+
+
+
 REQUIREMENTS
 ------------
   Python 3.8+
